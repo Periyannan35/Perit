@@ -17,6 +17,7 @@
   <a href="#how-perit-works"><img src="https://img.shields.io/badge/App-Static-1668dc.svg" alt="Static web app"></a>
   <a href="#core-capabilities"><img src="https://img.shields.io/badge/Audio-Web_Audio_API-6842c2.svg" alt="Web Audio API"></a>
   <a href="#browser-support"><img src="https://img.shields.io/badge/PWA-Supported-5A0FC8.svg" alt="Progressive Web App supported"></a>
+  <a href="https://github.com/Periyannan35/Perit/actions/workflows/ci.yml"><img src="https://github.com/Periyannan35/Perit/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-D22128.svg" alt="License: Apache-2.0"></a>
 </p>
 
@@ -47,6 +48,7 @@
 - [How to use PeRit](#how-to-use-perit)
 - [Run locally](#run-locally)
 - [How PeRit works](#how-perit-works)
+- [Audio engine architecture](#audio-engine-architecture)
 - [Privacy and audio handling](#privacy-and-audio-handling)
 - [Browser support](#browser-support)
 - [Keyboard shortcuts](#keyboard-shortcuts)
@@ -158,7 +160,19 @@ Then open:
 - **Studio:** [http://localhost:8080/studio/index.html](http://localhost:8080/studio/index.html)
 - **Landing page:** [http://localhost:8080/](http://localhost:8080/)
 
-PeRit is a static web app. It does not require package installation, a build step, or a backend. Use a local server rather than opening the HTML files directly so browser features work as expected.
+The production app is static and does not require npm installation, a build step, or a backend. Use a local server rather than opening the HTML files directly so browser features work as expected.
+
+### Development checks
+
+Node.js is needed only to run the development checks:
+
+```powershell
+npm ci
+npm test
+npm run lint
+```
+
+These tools are development-only; they do not add runtime dependencies or change the vanilla browser deployment.
 
 ## How PeRit works
 
@@ -169,6 +183,63 @@ PeRit is a static web app. It does not require package installation, a build ste
 - A **service worker** can cache the app shell for return visits and supported offline use.
 
 The studio loads GSAP for interface animation and Three.js for the Liquid visualizer from cdnjs. These library requests may need an internet connection until the dependencies are available in the browser cache.
+
+## Audio engine architecture
+
+Playback and offline export use separate `AudioBufferSourceNode`s connected to the same graph design. The original signal has a dry A/B path; the processed path applies headroom, optional high-pass filtering, EQ and enhancements, reverb, mid/side stereo processing, compression, and optional limiting. Real-time analysis taps the final output; offline rendering feeds an `OfflineAudioContext` before WAV encoding.
+
+```mermaid
+flowchart LR
+    Source["AudioBufferSourceNode<br/>playback or export"] --> Input["Input gain"]
+    Input --> Dry["Dry gain<br/>original / A-B path"]
+    Input --> Headroom["Automatic headroom gain"]
+
+    Headroom --> HPFDry["High-pass dry"]
+    Headroom --> HPF["High-pass BiquadFilter"]
+    HPF --> HPFWet["High-pass wet"]
+    HPFDry --> HPFMix["High-pass mix"]
+    HPFWet --> HPFMix
+
+    HPFMix --> EQ1["Low-shelf EQ"]
+    EQ1 --> EQ2["Peaking EQ"]
+    EQ2 --> EQ3["High-shelf EQ"]
+    EQ3 --> Enhancements["Bass, clarity, and earphone filters"]
+
+    Enhancements --> ReverbDry["Reverb dry"]
+    Enhancements --> Convolver["ConvolverNode"]
+    Convolver --> ReverbWet["Reverb wet"]
+    ReverbDry --> ReverbMix["Reverb mix"]
+    ReverbWet --> ReverbMix
+
+    ReverbMix --> StereoIn["Mid/side stereo processor"]
+    StereoIn --> Splitter["ChannelSplitterNode"]
+    Splitter --> MidSide["Mid/side width and spatial crossfeed"]
+    MidSide --> Merger["ChannelMergerNode"]
+
+    Merger --> CompressorDry["Compressor dry"]
+    Merger --> Compressor["DynamicsCompressorNode"]
+    Compressor --> CompressorWet["Compressor wet"]
+    CompressorDry --> CompressorMix["Compressor mix"]
+    CompressorWet --> CompressorMix
+
+    CompressorMix --> Processed["Processed gain<br/>A/B path"]
+    Processed --> OutputMix["Original / processed mix"]
+    Dry --> OutputMix
+
+    OutputMix --> Master["Master gain"]
+    Master --> LimiterDry["Limiter dry"]
+    Master --> LimiterInput["Limiter input gain"]
+    LimiterInput --> WaveShaper["WaveShaperNode"]
+    WaveShaper --> LimiterWet["Limiter wet"]
+    LimiterDry --> Output["Output gain"]
+    LimiterWet --> Output
+
+    Output --> Realtime["AudioContext.destination"]
+    Output --> Analyser["Real-time analyser and stereo meters"]
+    Analyser --> Visualizer["Canvas / Liquid visualizer"]
+    Output --> Offline["OfflineAudioContext.destination"]
+    Offline --> WAV["16-bit PCM WAV encoder"]
+```
 
 ## Privacy and audio handling
 

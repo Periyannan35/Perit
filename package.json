@@ -1,0 +1,14 @@
+{
+  "name": "perit",
+  "version": "2.0.5",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Local-first browser audio studio",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint \"studio/*.js\" \"tests/*.cjs\""
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  }
+}

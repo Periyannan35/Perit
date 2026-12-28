@@ -6369,7 +6369,13 @@ class AudioEngine {
    39. GLOBAL APPLICATION REGISTRATION
    ============================================================ */
 
-window.AudioEngine = AudioEngine;
+if (typeof window !== "undefined") {
+    window.AudioEngine = AudioEngine;
+}
+
+if (typeof module === "object" && module.exports) {
+    module.exports = AudioEngine;
+}
 
 
 /* ============================================================

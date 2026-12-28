@@ -327,6 +327,7 @@
     function sanitizeFilename(filename) {
 
         const cleaned = String(filename || "audio")
+            // eslint-disable-next-line no-control-regex
             .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "_")
             .replace(/\s+/g, " ")
             .replace(/[. ]+$/, "")
@@ -6875,6 +6876,7 @@
 
                 case " ":
 
+                    // falls through
                 case "spacebar":
 
                     event.preventDefault();
@@ -6977,10 +6979,13 @@
 
                 case "1":
 
+                    // falls through
                 case "2":
 
+                    // falls through
                 case "3":
 
+                    // falls through
                 case "4":
 
                     event.preventDefault();
