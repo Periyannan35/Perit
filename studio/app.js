@@ -36,7 +36,7 @@
 
         fullName: "Perfect Ritardando",
 
-        version: "2.0.1",
+        version: "2.0.4",
 
         storageKey: "perit_studio_settings_v1",
 
@@ -494,6 +494,8 @@
 
             this.scene = null;
 
+            this.sceneInitializationAttempted = false;
+
             this.el = {};
 
             this.initialized = false;
@@ -549,6 +551,8 @@
             this.activePreset = "earphone";
 
             this.advancedOpen = false;
+
+            this.visualizerEnabled = true;
 
             this.activeModal = null;
 
@@ -613,9 +617,7 @@
                Animation and timers
             -------------------------------------------- */
 
-            this.uiAnimationFrame = null;
-
-            this.lastUIFrame = 0;
+            this.uiAnimationTimer = null;
 
             this.settingsTimer = null;
 
@@ -685,70 +687,88 @@
 
 
                 /*
-                 * PERIT_AUDIO_DEFAULTS_V1_1
-                 *
-                 * Gravity Glass audio defaults.
-                 *
-                 * Apply requested settings once for this
-                 * browser profile, then preserve subsequent
-                 * changes made by the user.
+                 * Apply the initial audio preset once per
+                 * browser profile without resetting saved
+                 * profiles from earlier releases.
                  */
 
                 try {
 
-                    const gravityDefaultsKey =
+                    const audioDefaultsKey =
+                        "perit_audio_defaults_v1_2";
+
+                    const legacyDefaultsKey =
                         "perit_gravity_defaults_v1_1";
 
-                    let gravityDefaultsApplied = false;
+                    let audioDefaultsApplied = false;
+                    let legacyDefaultsApplied = false;
 
                     try {
 
-                        gravityDefaultsApplied =
+                        audioDefaultsApplied =
                             localStorage.getItem(
-                                gravityDefaultsKey
+                                audioDefaultsKey
+                            ) === "applied";
+
+                        legacyDefaultsApplied =
+                            localStorage.getItem(
+                                legacyDefaultsKey
                             ) === "applied";
 
                     } catch (storageError) {
 
-                        gravityDefaultsApplied = false;
+                        audioDefaultsApplied = false;
                     }
 
-                    if (!gravityDefaultsApplied) {
+                    if (!audioDefaultsApplied) {
 
-                        this.engine.applySettings(
-                            {
-                                clarity: true,
-                                earphone: true,
-                                reverbMix: 70
-                            },
-                            true
-                        );
+                        const existingSettings =
+                            localStorage.getItem(
+                                CONFIG.storageKey
+                            );
 
-                        const gravityAudioSettings =
+                        if (legacyDefaultsApplied) {
+
+                            this.engine.applySettings(
+                                {
+                                    clarity: false,
+                                    earphone: true,
+                                    bass: false,
+                                    spatial: false,
+                                    reverbMix: 0,
+                                    compressor: false,
+                                    limiter: false,
+                                    hpf: false
+                                },
+                                true
+                            );
+
+                        } else if (!existingSettings) {
+
+                            this.engine.applyPreset(
+                                "earphone"
+                            );
+                        }
+
+                        const defaultAudioSettings =
                             this.engine.getSettings();
 
-                        /*
-                         * The requested reverb amount differs
-                         * from the original factory preset.
-                         */
-
-                        this.activePreset = "custom";
+                        if (!existingSettings) {
+                            this.activePreset = "earphone";
+                        }
 
                         try {
 
-                            const oldSettings =
-                                localStorage.getItem(
-                                    CONFIG.storageKey
-                                );
-
                             let storedSettings = {};
 
-                            if (oldSettings) {
+                            if (existingSettings) {
 
                                 try {
 
                                     const parsed =
-                                        JSON.parse(oldSettings);
+                                        JSON.parse(
+                                            existingSettings
+                                        );
 
                                     if (
                                         parsed &&
@@ -769,10 +789,10 @@
                                 CONFIG.version;
 
                             storedSettings.audio =
-                                gravityAudioSettings;
+                                defaultAudioSettings;
 
                             storedSettings.preset =
-                                "custom";
+                                this.activePreset;
 
                             localStorage.setItem(
                                 CONFIG.storageKey,
@@ -780,7 +800,7 @@
                             );
 
                             localStorage.setItem(
-                                gravityDefaultsKey,
+                                audioDefaultsKey,
                                 "applied"
                             );
 
@@ -793,8 +813,8 @@
                         }
 
                         console.info(
-                            "[PeRit] Gravity Glass audio " +
-                            "defaults initialized."
+                            "[PeRit] Default audio preset " +
+                            "initialized."
                         );
                     }
 
@@ -818,11 +838,10 @@
                         this.engine
                     );
 
-                /*
-                 * Attach the optional GPU liquid scene.
-                 */
-
-                this.initializeScene();
+                this.setVisualizerEnabled(
+                    this.visualizerEnabled,
+                    false
+                );
 
                 /*
                  * Connect engine callbacks before playback.
@@ -996,6 +1015,8 @@
             const ids = [
 
                 "btnThemeToggle",
+
+                "btnVisualizer",
 
                 "btnShortcuts",
 
@@ -1203,6 +1224,12 @@
 
         initializeScene() {
 
+            if (this.sceneInitializationAttempted) {
+                return;
+            }
+
+            this.sceneInitializationAttempted = true;
+
             if (
                 typeof window.PeRitScene !==
                 "function"
@@ -1364,6 +1391,16 @@
                 el.btnThemeToggle,
                 "click",
                 () => this.toggleTheme()
+            );
+
+            this.listen(
+                el.btnVisualizer,
+                "click",
+                () => {
+                    this.setVisualizerEnabled(
+                        !this.visualizerEnabled
+                    );
+                }
             );
 
             this.listen(
@@ -4556,14 +4593,12 @@
         startUILoop() {
 
             if (
-                this.uiAnimationFrame !== null ||
+                this.uiAnimationTimer !== null ||
                 document.hidden ||
                 this.destroyed
             ) {
                 return;
             }
-
-            this.lastUIFrame = 0;
 
             const interval =
                 1000 /
@@ -4573,9 +4608,9 @@
                         : CONFIG.uiFrameRate
                 );
 
-            const tick = (timestamp) => {
+            const tick = () => {
 
-                this.uiAnimationFrame = null;
+                this.uiAnimationTimer = null;
 
                 if (
                     this.destroyed ||
@@ -4585,47 +4620,40 @@
                     return;
                 }
 
-                if (
-                    timestamp -
-                    this.lastUIFrame >= interval
-                ) {
+                this.updateProgress();
 
-                    this.lastUIFrame = timestamp;
+                this.updateMeters();
 
-                    this.updateProgress();
+                if (this.universeTheme) {
 
-                    this.updateMeters();
-
-                    if (this.universeTheme) {
-
-                        this.updateUniverseMotion();
-                    }
+                    this.updateUniverseMotion();
                 }
 
-                this.uiAnimationFrame =
-                    window.requestAnimationFrame(
-                        tick
+                this.uiAnimationTimer =
+                    window.setTimeout(
+                        tick,
+                        interval
                     );
             };
 
-            this.uiAnimationFrame =
-                window.requestAnimationFrame(
-                    tick
+            this.uiAnimationTimer =
+                window.setTimeout(
+                    tick,
+                    0
                 );
         }
 
         stopUILoop() {
 
-            if (
-                this.uiAnimationFrame !== null
-            ) {
+            if (this.uiAnimationTimer !== null) {
 
-                window.cancelAnimationFrame(
-                    this.uiAnimationFrame
+                window.clearTimeout(
+                    this.uiAnimationTimer
                 );
 
-                this.uiAnimationFrame = null;
+                this.uiAnimationTimer = null;
             }
+
         }
 
         /* ====================================================
@@ -5356,6 +5384,58 @@
             this.scheduleSave();
         }
 
+        setVisualizerEnabled(enabled, save = true) {
+
+            const nextEnabled = Boolean(enabled);
+
+            this.visualizerEnabled = nextEnabled;
+
+            if (this.el.visualizerSection) {
+
+                this.el.visualizerSection.hidden =
+                    !nextEnabled;
+            }
+
+            setPressed(
+                this.el.btnVisualizer,
+                nextEnabled
+            );
+
+            setLabel(
+                this.el.btnVisualizer,
+                nextEnabled
+                    ? "Turn visualizer off"
+                    : "Turn visualizer on"
+            );
+
+            setDisabled(
+                this.el.btnFullscreen,
+                !nextEnabled
+            );
+
+            if (
+                nextEnabled &&
+                this.visualizer &&
+                !this.sceneInitializationAttempted
+            ) {
+                this.initializeScene();
+            }
+
+            this.visualizer?.setEnabled?.(
+                nextEnabled
+            );
+
+            window.peritCelestialDepth
+                ?.setVisualizerEnabled?.(
+                    nextEnabled
+                );
+
+            if (save) {
+
+                this.scheduleSave();
+            }
+        }
+
         restoreVisualizerMode() {
 
             const mode = clamp(
@@ -5590,6 +5670,10 @@
         ==================================================== */
 
         async toggleFullscreen() {
+
+            if (!this.visualizerEnabled) {
+                return;
+            }
 
             if (this.fullscreen) {
 
@@ -6974,6 +7058,9 @@
                     advancedOpen:
                         this.advancedOpen,
 
+                    visualizerEnabled:
+                        this.visualizerEnabled,
+
                     visualizerMode:
                         this.visualizer
                             ?.getMode?.() ?? 0
@@ -7094,6 +7181,14 @@
                         0,
                         3
                     );
+
+                if (
+                    typeof saved.visualizerEnabled ===
+                    "boolean"
+                ) {
+                    this.visualizerEnabled =
+                        saved.visualizerEnabled;
+                }
 
             } catch (error) {
 
@@ -12180,6 +12275,12 @@
                     "visualizerSection"
                 );
 
+            this.visualizerEnabled =
+                !this.visualizerSection?.hidden;
+
+            this.visualizerIntersecting =
+                this.visualizerEnabled;
+
 
             this.lastFrame = 0;
 
@@ -12336,8 +12437,10 @@
                             atlas: this.atlas,
 
                             lowPower: this.lowPower
-
                         });
+
+                        this.visualizer.visible =
+                            this.visualizerEnabled;
 
                 } catch (error) {
 
@@ -12533,7 +12636,11 @@
 
                                 if (this.visualizer) {
 
+                                    this.visualizerIntersecting =
+                                        entry.isIntersecting;
+
                                     this.visualizer.visible =
+                                        this.visualizerEnabled &&
                                         entry.isIntersecting;
 
                                 }
@@ -12574,6 +12681,25 @@
 
             }
 
+        }
+
+        setVisualizerEnabled(enabled) {
+
+            this.visualizerEnabled =
+                Boolean(enabled);
+
+            if (!this.visualizer) {
+                return;
+            }
+
+            this.visualizer.visible =
+                this.visualizerEnabled &&
+                this.visualizerIntersecting;
+
+            if (!this.visualizerEnabled) {
+
+                this.visualizer.clear();
+            }
         }
 
 
@@ -13641,7 +13767,7 @@
 
         const state = {
 
-            version: "2.0.1",
+            version: "2.0.4",
 
             energy: 0,
 

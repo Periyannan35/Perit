@@ -498,6 +498,20 @@
 
                 <button
                     type="button"
+                    class="icon-btn"
+                    id="btnVisualizer"
+                    title="Turn visualizer off"
+                    aria-label="Turn visualizer off"
+                    aria-pressed="true"
+                    aria-controls="visualizerSection"
+                >
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#icon-equalizer"></use>
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
                     class="icon-btn shortcuts-btn"
                     id="btnShortcuts"
                     title="Keyboard shortcuts (?)"
@@ -2195,16 +2209,19 @@
 
             <div class="footer-brand">
 
-                <svg class="footer-logo pr-split-logo-app" viewBox="360 30 580 230" aria-hidden="true">
+                <svg class="footer-logo pr-center-logo" viewBox="388 82 176 150" aria-hidden="true">
                     <defs>
-                        <linearGradient id="footerSplitGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <linearGradient id="footerCenterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="0%" stop-color="#347cff"/>
                             <stop offset="50%" stop-color="#69d9ff"/>
                             <stop offset="100%" stop-color="#347cff"/>
                         </linearGradient>
                     </defs>
-                    <path class="pr-app-stroke pr-app-main" d="M 396 118 C 396 106, 408 100, 424 102 C 442 104, 456 114, 460 124 C 472 102, 502 96, 520 112 C 538 128, 534 158, 508 168 C 494 174, 480 170, 474 166 L 522 204 C 548 214, 574 196, 594 164 C 626 112, 680 96, 738 134 C 788 166, 824 202, 872 174 C 898 158, 916 140, 940 128"/>
-                    <path class="pr-app-stroke pr-app-p" d="M 460 124 C 464 148, 444 168, 418 164"/>
+                    <path class="pr-center-stroke pr-center-main" d="M396 118 C396 106 408 100 424 102 C442 104 456 114 460 124 C472 102 502 96 520 112 C538 128 534 158 508 168 C494 174 480 170 474 166 L522 204"/>
+                    <path class="pr-center-stroke pr-center-p" d="M460 124 C464 148 444 168 418 164"/>
+                    <circle class="pr-center-pixel" cx="396" cy="118" r="3"/>
+                    <circle class="pr-center-pixel" cx="460" cy="124" r="3"/>
+                    <circle class="pr-center-pixel" cx="522" cy="204" r="3"/>
                 </svg>
 
                 <span>PeRit</span>

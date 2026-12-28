@@ -7,7 +7,9 @@ PeRit is a browser-based personal audio studio for enhancing, visualizing, and e
 - Local MP3, WAV, FLAC, OGG, AAC, and other browser-supported audio playback
 - Real-time equalizer with earphone, bass boost, vocal clarity, flat, and custom controls
 - Audio enhancement processing, reverb, stereo width, compression, limiting, and high-pass filtering
+- Earphone tuning is the only enhancement enabled by default; other effects are opt-in
 - Frequency bars, waveform, circular spectrum, and liquid visualizer modes
+- Persistent visualizer on/off control to reduce rendering while audio keeps playing
 - Dark, Light, and Universe themes
 - Music-reactive stars and visual motion
 - Drag-and-drop playlist support

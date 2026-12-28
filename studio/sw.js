@@ -29,7 +29,7 @@
    APPLICATION CONFIGURATION
 ============================================================ */
 
-const APP_VERSION = "2.0.1";
+const APP_VERSION = "2.0.4";
 
 const APP_SCOPE = self.registration.scope;
 

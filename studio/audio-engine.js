@@ -202,11 +202,11 @@ class AudioEngine {
 
             eq: [6, 3, 4],
 
-            clarity: true,
+            clarity: false,
 
             earphone: true,
 
-            bass: true,
+            bass: false,
 
             spatial: false,
 
@@ -216,7 +216,7 @@ class AudioEngine {
 
             compressor: false,
 
-            limiter: true,
+            limiter: false,
 
             hpf: false,
 
@@ -257,11 +257,11 @@ class AudioEngine {
 
                 eq: [6, 3, 4],
 
-                clarity: true,
+                clarity: false,
 
                 earphone: true,
 
-                bass: true,
+                bass: false,
 
                 spatial: false,
 
@@ -271,7 +271,7 @@ class AudioEngine {
 
                 compressor: false,
 
-                limiter: true,
+                limiter: false,
 
                 hpf: false
 

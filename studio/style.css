@@ -7173,6 +7173,8 @@ body :is(
 
     #btnShortcuts,
 
+    #btnVisualizer,
+
     #btnFullscreen,
 
     #btnShuffle,
@@ -7247,6 +7249,8 @@ body :is(
         #btnThemeToggle,
 
         #btnShortcuts,
+
+        #btnVisualizer,
 
         #btnFullscreen,
 
@@ -9755,6 +9759,8 @@ body:not(.light-theme) :is(
 
     #btnShortcuts,
 
+    #btnVisualizer,
+
     #btnFullscreen,
 
     #btnShuffle,
@@ -9823,6 +9829,8 @@ body:not(.light-theme) :is(
         #btnThemeToggle,
 
         #btnShortcuts,
+
+        #btnVisualizer,
 
         #btnFullscreen,
 
@@ -10697,6 +10705,7 @@ body.modal-open #peritDepthForeground {
     #btnThemeToggle,
     #btnMiniPlayer,
     #btnShortcuts,
+    #btnVisualizer,
     #btnFullscreen
 
 ) {
@@ -11122,6 +11131,7 @@ body:not(.light-theme)
         #btnThemeToggle,
         #btnMiniPlayer,
         #btnShortcuts,
+        #btnVisualizer,
         #btnFullscreen
 
     ) {
@@ -11215,6 +11225,7 @@ body:not(.light-theme)
         #btnThemeToggle,
         #btnMiniPlayer,
         #btnShortcuts,
+        #btnVisualizer,
         #btnFullscreen
 
     ) {
@@ -11676,33 +11687,6 @@ body.universe-theme .pr-logo .pr-pixels circle {
     fill: #347cff;
 }
 
-.pr-split-logo-app {
-    overflow: visible;
-}
-
-.pr-app-stroke {
-    fill: none;
-    stroke: url(#headerSplitGradient);
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.brand-icon.pr-split-logo-app {
-    width: 49px;
-    height: 49px;
-    filter: drop-shadow(0 0 10px rgba(52, 124, 255, 0.42));
-}
-
-.footer-logo.pr-split-logo-app {
-    width: 34px;
-    height: 34px;
-}
-
-.footer-logo.pr-split-logo-app .pr-app-stroke {
-    stroke: url(#footerSplitGradient);
-}
-
 body.universe-theme .brand-icon.pr-logo .pr-orbit-outer {
     animation-duration: 11s;
 }
@@ -11900,9 +11884,33 @@ html:not(.pr-first-entry) .pr-first-loader {
 }
 
 .brand-icon.pr-center-logo {
-    width: 49px;
-    height: 49px;
+    width: 34px;
+    height: 29px;
     filter: drop-shadow(0 0 10px rgba(52, 124, 255, 0.42));
+}
+
+.footer-logo.pr-center-logo {
+    width: 26px;
+    height: 22px;
+    filter: drop-shadow(0 0 5px rgba(52, 124, 255, 0.35));
+}
+
+.footer-logo.pr-center-logo .pr-center-stroke {
+    stroke: url(#footerCenterGradient);
+}
+
+@media (max-width: 768px) {
+    .brand-icon.pr-center-logo {
+        width: 30px;
+        height: 26px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-icon.pr-center-logo {
+        width: 27px;
+        height: 23px;
+    }
 }
 
 .pr-center-pixel {

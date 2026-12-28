@@ -141,6 +141,8 @@ class Visualizer {
 
         this.running = false;
 
+        this.enabled = true;
+
         this.destroyed = false;
 
         this.visible = true;
@@ -876,6 +878,11 @@ class Visualizer {
 
             return;
 
+        }
+
+        if (!this.enabled) {
+
+            return;
         }
 
         const rect = this.container.getBoundingClientRect();
@@ -1921,6 +1928,45 @@ class Visualizer {
 
     }
 
+    setEnabled(enabled) {
+
+        const nextEnabled = Boolean(enabled);
+
+        if (this.enabled === nextEnabled) {
+            return;
+        }
+
+        this.enabled = nextEnabled;
+
+        if (!nextEnabled) {
+
+            this._pauseRendering();
+
+            this.transition.active = false;
+
+            this.transition.opacity = 1;
+
+            this.scene?.setMode?.(0);
+
+            this._clearCanvas();
+
+            return;
+        }
+
+        this.resize();
+
+        this.scene?.setMode?.(this.mode);
+
+        if (this.running || this.transition.active) {
+
+            this._requestFrame();
+
+        } else {
+
+            this.renderIdle();
+        }
+    }
+
 
     stop(immediate = false) {
 
@@ -1972,6 +2018,11 @@ class Visualizer {
 
             return;
 
+        }
+
+        if (!this.enabled) {
+
+            return;
         }
 
         if (document.hidden || !this.visible) {
@@ -2050,6 +2101,8 @@ class Visualizer {
         if (
 
             this.destroyed ||
+
+            !this.enabled ||
 
             document.hidden ||
 
@@ -2361,7 +2414,9 @@ class Visualizer {
 
         if (this.scene && this.scene.setMode) {
 
-            this.scene.setMode(this.mode);
+            this.scene.setMode(
+                this.enabled ? this.mode : 0
+            );
 
         }
 
@@ -4331,7 +4386,9 @@ class Visualizer {
 
         if (this.scene.setMode) {
 
-            this.scene.setMode(this.mode);
+            this.scene.setMode(
+                this.enabled ? this.mode : 0
+            );
 
         }
 
@@ -4369,13 +4426,13 @@ class Visualizer {
 
         }
 
-        this._renderScene(
+        if (this.enabled) {
 
-            1 / 60,
-
-            false
-
-        );
+            this._renderScene(
+                1 / 60,
+                false
+            );
+        }
 
         if (this.running) {
 
@@ -4405,7 +4462,11 @@ class Visualizer {
 
     _renderScene(delta, playing) {
 
-        if (!this.sceneAvailable || !this.scene) {
+        if (
+            !this.enabled ||
+            !this.sceneAvailable ||
+            !this.scene
+        ) {
 
             return;
 
@@ -4505,6 +4566,8 @@ class Visualizer {
         if (
 
             this.destroyed ||
+
+            !this.enabled ||
 
             !this.ctx ||
 
