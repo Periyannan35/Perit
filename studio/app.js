@@ -36,7 +36,7 @@
 
         fullName: "Perfect Ritardando",
 
-        version: "2.0.4",
+        version: "2.0.5",
 
         storageKey: "perit_studio_settings_v1",
 
@@ -687,20 +687,23 @@
 
 
                 /*
-                 * Apply the initial audio preset once per
-                 * browser profile without resetting saved
-                 * profiles from earlier releases.
+                 * Apply new audio defaults once per profile
+                 * while preserving unrelated saved settings.
                  */
 
                 try {
 
                     const audioDefaultsKey =
+                        "perit_audio_defaults_v1_3";
+
+                    const previousDefaultsKey =
                         "perit_audio_defaults_v1_2";
 
                     const legacyDefaultsKey =
                         "perit_gravity_defaults_v1_1";
 
                     let audioDefaultsApplied = false;
+                    let previousDefaultsApplied = false;
                     let legacyDefaultsApplied = false;
 
                     try {
@@ -708,6 +711,11 @@
                         audioDefaultsApplied =
                             localStorage.getItem(
                                 audioDefaultsKey
+                            ) === "applied";
+
+                        previousDefaultsApplied =
+                            localStorage.getItem(
+                                previousDefaultsKey
                             ) === "applied";
 
                         legacyDefaultsApplied =
@@ -727,7 +735,17 @@
                                 CONFIG.storageKey
                             );
 
-                        if (legacyDefaultsApplied) {
+                        if (previousDefaultsApplied) {
+
+                            this.engine.applySettings(
+                                {
+                                    reverbMix: 70,
+                                    compressor: true
+                                },
+                                true
+                            );
+
+                        } else if (legacyDefaultsApplied) {
 
                             this.engine.applySettings(
                                 {
@@ -735,8 +753,8 @@
                                     earphone: true,
                                     bass: false,
                                     spatial: false,
-                                    reverbMix: 0,
-                                    compressor: false,
+                                    reverbMix: 70,
+                                    compressor: true,
                                     limiter: false,
                                     hpf: false
                                 },
@@ -13767,7 +13785,7 @@
 
         const state = {
 
-            version: "2.0.4",
+            version: "2.0.5",
 
             energy: 0,
 

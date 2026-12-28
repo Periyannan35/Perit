@@ -210,11 +210,11 @@ class AudioEngine {
 
             spatial: false,
 
-            reverbMix: 0,
+            reverbMix: 70,
 
             stereoWidth: 100,
 
-            compressor: false,
+            compressor: true,
 
             limiter: false,
 
@@ -265,11 +265,11 @@ class AudioEngine {
 
                 spatial: false,
 
-                reverbMix: 0,
+                reverbMix: 70,
 
                 stereoWidth: 100,
 
-                compressor: false,
+                compressor: true,
 
                 limiter: false,
 
