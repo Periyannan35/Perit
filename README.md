@@ -1,80 +1,122 @@
-# PeRit
+<div align="center">
 
-**Hear the details. Feel the music.**
-
-PeRit is a browser-based audio studio for playing music you already have, shaping its sound, visualizing playback, and exporting a processed copy.
-
-<p align="center">
-  <a href="./studio/index.html"><strong>Launch the Studio</strong></a>
-  &nbsp;·&nbsp;
-  <a href="./index.html">Visit the Landing Page</a>
-  &nbsp;·&nbsp;
-  <a href="#quick-start">Run PeRit Locally</a>
+<p>
+  <img src="./assets/readme/perit-logo.svg" width="128" alt="PeRit logo">
 </p>
+
+<h1>PeRit</h1>
+
+<p>
+  <strong>Perfect Ritardando</strong><br>
+  <em>Hear the details. Feel the music.</em>
+</p>
+
+<p>A browser-based audio studio for your music, your sound, and your visual style.</p>
+
+<p>
+  <a href="#how-perit-works"><img src="https://img.shields.io/badge/App-Static-1668dc.svg" alt="Static web app"></a>
+  <a href="#core-capabilities"><img src="https://img.shields.io/badge/Audio-Web_Audio_API-6842c2.svg" alt="Web Audio API"></a>
+  <a href="#browser-support"><img src="https://img.shields.io/badge/PWA-Supported-5A0FC8.svg" alt="Progressive Web App supported"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-D22128.svg" alt="License: Apache-2.0"></a>
+</p>
+
+<p>
+  <a href="./studio/index.html"><strong>Open the Studio</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./index.html">Explore PeRit</a>
+  &nbsp;·&nbsp;
+  <a href="#run-locally">Run locally</a>
+</p>
+
+</div>
 
 <p align="center">
   <img src="./assets/readme/perit-studio-desktop.png" alt="PeRit desktop player with its audio visualizer and playback controls" width="100%">
+  <br>
+  <sub>PeRit Studio · desktop</sub>
 </p>
 
-<p align="center"><sub>PeRit Studio · desktop</sub></p>
+## Table of contents
+
+- [Getting started](#getting-started)
+- [Overview](#overview)
+- [Typical music apps vs. PeRit](#typical-music-apps-vs-perit)
+- [Core capabilities](#core-capabilities)
+- [Typical use cases](#typical-use-cases)
+- [Showcase](#showcase)
+- [How to use PeRit](#how-to-use-perit)
+- [Run locally](#run-locally)
+- [How PeRit works](#how-perit-works)
+- [Privacy and audio handling](#privacy-and-audio-handling)
+- [Browser support](#browser-support)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Project structure](#project-structure)
+- [Acknowledgments](#acknowledgments)
+- [License](#license)
 
 ---
 
-## PeRit at a glance
+## Getting started
 
-- **Play local music** in a responsive browser-based studio.
-- **Shape the sound** with EQ, presets, and real-time audio effects.
-- **Visualize playback** with four modes, or turn the visualizer off.
-- **Export a processed copy** as a 16-bit WAV file.
-- **Keep audio on your device.** PeRit does not upload your selected music to an audio-processing server.
+| I want to... | Go to |
+| --- | --- |
+| Learn what PeRit does | [Overview](#overview) |
+| Start listening | [How to use PeRit](#how-to-use-perit) |
+| Run PeRit on my computer | [Run locally](#run-locally) |
+| Explore the code | [Project structure](#project-structure) |
 
-PeRit is not a streaming service and does not include a music catalog. Choose audio files from your device to get started.
+PeRit is a local-first audio player and sound-shaping studio. It works with audio files you choose from your device; it is not a streaming service and does not include a music catalog.
+
+## Overview
+
+Bring in a track, adjust how it sounds, and choose how to visualize playback—all in one responsive browser app. Compare the processed sound with the original using A/B, then export a separate WAV copy when you are ready.
+
+**In short:** local music in, real-time sound control and visuals during playback, optional WAV export at the end. Your original audio file is not overwritten.
 
 ## Typical music apps vs. PeRit
 
-Music products vary, so this is a comparison of focus—not a claim about every player.
+Music products differ, so this is a comparison of product focus—not a claim about every music player.
 
-| | Typical music or streaming app | PeRit |
+| Area | Typical music or streaming app | PeRit |
 | --- | --- | --- |
-| **Main focus** | Playing a catalog, library, or playlist | Playing local files and shaping their sound |
-| **Sound controls** | Features vary by app and device | Three-band EQ, listening presets, and real-time effects |
+| **Main focus** | Playing a streaming catalog or music library | Playing local files and shaping their sound |
+| **Sound controls** | Vary by app, device, and subscription | Three-band EQ, listening presets, and real-time effects |
 | **Visuals** | Availability and style vary | Bars, Wave, Circle, and Liquid visualizers |
-| **Processed output** | Export options vary | Render a separate WAV copy; the original file is not overwritten |
-| **Audio handling** | Depends on the product | Selected audio is processed in your browser, not uploaded to a PeRit server |
+| **Compare changes** | Depends on the app | A/B comparison between original and enhanced audio |
+| **Processed output** | Export options vary | Render a separate 16-bit WAV file |
+| **Audio handling** | Depends on the product | Selected tracks are processed in your browser, not uploaded to a PeRit audio server |
 
-## What you can do
+## Core capabilities
 
-### Play your music
+| Capability | What it does |
+| --- | --- |
+| **Local playback and library** | Add files from your device, drag and drop, and manage a playlist. |
+| **Equalizer and presets** | Adjust Bass, Mids, and Treble, or start with Earphones, Bass Boost, Vocals, or Flat. |
+| **Audio enhancements** | Tune earphone sound, clarity, bass, spatial audio, reverb, stereo width, compression, limiting, and filtering. |
+| **A/B comparison** | Switch between the original and enhanced sound while listening. |
+| **Four visualizer modes** | Choose Bars, Wave, Circle, or Liquid; turn the visualizer off without stopping playback. |
+| **Playback controls** | Seek, change playback speed and volume, shuffle, repeat, and move through the playlist. |
+| **WAV export** | Render a separate 16-bit WAV copy with your selected processing. |
+| **Personal settings** | Choose a theme, save preferences in your browser, use the floating mini player on supported desktop browsers, or install PeRit as a web app where supported. |
 
-Choose files from your device or drag them into the library. Build a playlist, then use playback controls for seeking, volume, speed, shuffle, and repeat.
+**Starting audio defaults:** Earphone tuning and Dynamic Compressor are on, and Reverb Mix is **70%**. Clarity, Bass enhancement, Spatial audio, Output limiter, and High-pass filter are off. You can change any setting.
 
-### Shape the sound
+## Typical use cases
 
-Adjust Bass, Mids, and Treble; start from the Earphones, Bass Boost, Vocals, or Flat preset; and enable optional enhancements while listening. Use **A/B** to compare the enhanced sound with the original.
+- **Personalize a track:** adjust the EQ and effects to suit your headphones or listening preference.
+- **Listen without animation:** turn off the visualizer while keeping audio playback running.
+- **Check a change:** use A/B to compare the enhanced sound with the original.
+- **Keep a processed version:** export a new WAV file without changing the source track.
 
-**Starting defaults:** Earphone tuning and Dynamic Compressor are on, and Reverb Mix is set to **70%**. Clarity, Bass enhancement, Spatial audio, Output limiter, and High-pass filter are off. Change any setting at any time.
-
-### Watch the music
-
-Choose **Bars**, **Wave**, **Circle**, or **Liquid**. The visualizer can be turned off independently while audio keeps playing. Liquid uses WebGL and may perform differently across devices.
-
-### Export a new file
-
-Render the processed audio as a 16-bit WAV file. Export creates a separate file and leaves your source track unchanged.
-
-### Make the studio yours
-
-Use Dark, Light, or Universe themes, save preferences in your browser, open the floating mini player on supported desktop browsers, and install PeRit as a web app where supported.
-
-## Screenshots
+## Showcase
 
 <table>
   <tr>
     <td align="center" width="36%">
-      <img src="./assets/readme/perit-studio-mobile.png" alt="PeRit Studio on a phone, showing playback controls and the local music library" width="100%">
+      <img src="./assets/readme/perit-studio-mobile.png" width="100%" alt="PeRit Studio on a phone, showing playback controls and the local music library">
     </td>
     <td align="center" width="64%">
-      <img src="./assets/readme/perit-processing.png" alt="PeRit advanced processing controls, with Reverb Mix at 70% and Dynamic Compressor enabled" width="100%">
+      <img src="./assets/readme/perit-processing.png" width="100%" alt="PeRit advanced processing controls, with Reverb Mix at 70% and Dynamic Compressor enabled">
     </td>
   </tr>
   <tr>
@@ -83,17 +125,27 @@ Use Dark, Light, or Universe themes, save preferences in your browser, open the 
   </tr>
 </table>
 
-## Quick start
+## How to use PeRit
+
+1. **Add music.** In the Studio, select **Add music** in **Your Library**, or drag files into the library area. Supported formats depend on your browser.
+2. **Start playback.** Select **Play** and use the timeline to seek. Adjust playback speed and volume with their sliders; use **Shuffle** and **Repeat** as needed.
+3. **Shape the sound.** Choose a preset, adjust Bass, Mids, and Treble, and turn enhancements on or off. The starting defaults are listed above.
+4. **Compare the result.** Select **A/B** in the player to switch between the original and enhanced sound.
+5. **Choose a visualizer.** Select **Bars**, **Wave**, **Circle**, or **Liquid** above the visualization. To hide it, select the visualizer button in the top header. Its label changes between **Turn visualizer off** and **Turn visualizer on**; playback continues either way.
+6. **Fine-tune advanced effects.** Expand **Advanced processing** to adjust Reverb Mix or Stereo width and toggle Dynamic Compressor, Output limiter, and High-pass filter.
+7. **Export a copy.** Select **Export audio** in the Export panel. PeRit renders a separate 16-bit WAV file; it does not overwrite your original.
+
+You can also change the color theme, open the floating mini player on supported desktop browsers, use fullscreen visualization, or open the keyboard-shortcuts dialog from the header.
+
+## Run locally
 
 ### Requirements
 
 - A current browser with Web Audio and Canvas support.
-- Python 3, or another local HTTP server.
+- Python 3 or another local HTTP server.
 - HTTPS or `localhost` for service workers and installable PWA features.
 
-### Run on Windows
-
-In PowerShell, clone the repository and start a local server:
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/Periyannan35/Perit.git
@@ -101,38 +153,36 @@ Set-Location Perit
 python -m http.server 8080
 ```
 
-Open PeRit in your browser:
+Then open:
 
 - **Studio:** [http://localhost:8080/studio/index.html](http://localhost:8080/studio/index.html)
 - **Landing page:** [http://localhost:8080/](http://localhost:8080/)
 
-PeRit is a static web app. There is no package installation, build, or backend setup. Use a local server instead of opening the HTML files directly so browser features work as expected.
+PeRit is a static web app. It does not require package installation, a build step, or a backend. Use a local server rather than opening the HTML files directly so browser features work as expected.
 
 ## How PeRit works
 
-PeRit runs in the browser using standard web technologies:
-
-- **HTML, CSS, and JavaScript** provide the landing page and studio UI.
-- **Web Audio API** powers playback, EQ, effects, and WAV rendering.
-- **Canvas** draws the visualizer modes; **WebGL** is used for Liquid.
-- **Local browser storage** keeps preferences between visits.
+- **HTML, CSS, and JavaScript** provide the landing page and studio interface.
+- The **Web Audio API** handles playback, EQ, effects, and WAV rendering.
+- **Canvas** draws the visualizer modes; **WebGL** powers Liquid.
+- **Local browser storage** saves listening preferences.
 - A **service worker** can cache the app shell for return visits and supported offline use.
 
-The studio also loads GSAP and Three.js from cdnjs for interface animation and the Liquid visualizer. Those library requests may require an internet connection until the dependencies are available in the browser cache.
+The studio loads GSAP for interface animation and Three.js for the Liquid visualizer from cdnjs. These library requests may need an internet connection until the dependencies are available in the browser cache.
 
-## Privacy and audio files
+## Privacy and audio handling
 
-Selected tracks are decoded, processed, and exported locally in your browser. PeRit does not upload your music to an audio-processing backend. Your source files remain unchanged; preferences are stored in your browser.
+Selected tracks are decoded, processed, and exported locally in your browser. PeRit does not upload your music to an audio-processing backend, and your source files remain unchanged. Listening preferences are stored in your browser.
 
-As noted above, the studio requests optional JavaScript libraries from cdnjs. Those requests are separate from your music files.
+The app does request optional JavaScript libraries from cdnjs. Those requests are separate from your music files.
 
-## Browser support and limitations
+## Browser support
 
-- Audio format support depends on the browser and operating system. MP3 and WAV are common; other formats vary.
-- Liquid requires WebGL. If it is unavailable or slow on your device, use Bars, Wave, or Circle—or turn the visualizer off.
+- Audio format support depends on your browser and operating system. MP3 and WAV are common; other formats vary.
+- Liquid requires WebGL. If it is unavailable or performs poorly, switch to Bars, Wave, or Circle—or turn the visualizer off.
 - PWA installation and service-worker features require HTTPS or `localhost`.
 - The floating mini player is available only in supported desktop browsers.
-- Audio enhancement changes playback and export; it cannot restore audio information lost through compression.
+- Audio enhancement changes playback and export; it cannot restore information lost through compression.
 
 ## Keyboard shortcuts
 
@@ -166,8 +216,14 @@ Shortcuts work while the page is focused and you are not typing in a field.
 | [`studio/style.css`](./studio/style.css) | Studio layout, components, and themes |
 | [`studio/manifest.webmanifest`](./studio/manifest.webmanifest) | Progressive Web App metadata |
 | [`studio/sw.js`](./studio/sw.js) | Service worker and app-shell caching |
-| [`assets/readme/`](./assets/readme/) | README screenshots |
+| [`assets/readme/`](./assets/readme/) | PeRit logo and README screenshots |
+| [`LICENSE`](./LICENSE) | Apache License 2.0 |
+
+## Acknowledgments
+
+PeRit uses [GSAP](https://gsap.com/) for interface animation and [Three.js](https://threejs.org/) for the Liquid visualizer. Both are loaded from cdnjs; see their upstream projects for license details.
 
 ## License
 
-This repository does not currently include a license file. Do not assume permission to reuse or redistribute the project until a license is added or the repository owner grants permission.
+PeRit is licensed under the [Apache License, Version 2.0](./LICENSE).
+Third-party dependencies remain under their respective licenses; see [Acknowledgments](#acknowledgments).

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="388 82 176 150" role="img" aria-labelledby="title">
+  <title id="title">PeRit logo</title>
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#347cff"/>
+      <stop offset="50%" stop-color="#69d9ff"/>
+      <stop offset="100%" stop-color="#347cff"/>
+    </linearGradient>
+  </defs>
+  <path d="M396 118 C396 106 408 100 424 102 C442 104 456 114 460 124 C472 102 502 96 520 112 C538 128 534 158 508 168 C494 174 480 170 474 166 L522 204" fill="none" stroke="url(#logoGradient)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 124 C464 148 444 168 418 164" fill="none" stroke="url(#logoGradient)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="396" cy="118" r="3" fill="#69d9ff"/>
+  <circle cx="460" cy="124" r="3" fill="#69d9ff"/>
+  <circle cx="522" cy="204" r="3" fill="#69d9ff"/>
+</svg>
