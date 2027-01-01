@@ -189,7 +189,7 @@ The studio loads GSAP for interface animation and Three.js for the Liquid visual
 Playback and offline export use separate `AudioBufferSourceNode`s connected to the same graph design. The original signal has a dry A/B path; the processed path applies headroom, optional high-pass filtering, EQ and enhancements, reverb, mid/side stereo processing, compression, and optional limiting. Real-time analysis taps the final output; offline rendering feeds an `OfflineAudioContext` before WAV encoding.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Source["AudioBufferSourceNode<br/>playback or export"] --> Input["Input gain"]
     Input --> Dry["Dry gain<br/>original / A-B path"]
     Input --> Headroom["Automatic headroom gain"]
