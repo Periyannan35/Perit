@@ -635,6 +635,8 @@
             this.storageAvailable = true;
 
             this.serviceWorkerRegistration = null;
+
+            this.deferredInstallPrompt = null;
         }
 
         /* ====================================================
@@ -7552,6 +7554,94 @@
 
                 document.head.appendChild(
                     manifest
+                );
+            }
+
+            /*
+             * Custom PWA install button powered by
+             * beforeinstallprompt on supported browsers.
+             */
+
+            const installBtn =
+                document.getElementById("btnInstallApp");
+
+            const isStandalone =
+                window.matchMedia?.(
+                    "(display-mode: standalone)"
+                ).matches ||
+                window.navigator.standalone === true;
+
+            if (installBtn && !isStandalone) {
+
+                this.listen(
+                    window,
+                    "beforeinstallprompt",
+                    event => {
+
+                        event.preventDefault();
+
+                        this.deferredInstallPrompt = event;
+
+                        installBtn.hidden = false;
+                    }
+                );
+
+                this.listen(
+                    installBtn,
+                    "click",
+                    async () => {
+
+                        const promptEvent =
+                            this.deferredInstallPrompt;
+
+                        if (!promptEvent) {
+                            return;
+                        }
+
+                        installBtn.disabled = true;
+
+                        try {
+
+                            await promptEvent.prompt();
+
+                            const choice =
+                                await promptEvent.userChoice;
+
+                            if (
+                                choice?.outcome ===
+                                "accepted"
+                            ) {
+                                installBtn.hidden = true;
+                            }
+
+                        } catch (error) {
+
+                            console.warn(
+                                "[PeRit] Install prompt unavailable:",
+                                error
+                            );
+
+                        } finally {
+
+                            this.deferredInstallPrompt = null;
+                            installBtn.disabled = false;
+                        }
+                    }
+                );
+
+                this.listen(
+                    window,
+                    "appinstalled",
+                    () => {
+
+                        this.deferredInstallPrompt = null;
+
+                        installBtn.hidden = true;
+
+                        console.info(
+                            "[PeRit] App installed."
+                        );
+                    }
                 );
             }
 

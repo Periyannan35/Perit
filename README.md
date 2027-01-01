@@ -139,6 +139,13 @@ Music products differ, so this is a comparison of product focus—not a claim ab
 
 You can also change the color theme, open the floating mini player on supported desktop browsers, use fullscreen visualization, or open the keyboard-shortcuts dialog from the header.
 
+### Install as an app (PWA)
+
+PeRit works as a **Progressive Web App** on HTTPS or `localhost` (`studio/manifest.webmanifest` and `studio/sw.js`). On supported browsers such as Chrome and Edge (desktop or Android), use the **Install** button in the Studio header to install PeRit as a standalone app.
+
+- **Same sound quality:** the installed app runs on the exact same browser engine and **Web Audio API**, so EQ, effects, stereo processing, and 16-bit WAV export are identical to the web version.
+- **No extra download or backend:** it opens in its own window without browser tabs and keeps all audio processing local on your device.
+
 ## Run locally
 
 ### Requirements
