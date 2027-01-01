@@ -4078,8 +4078,10 @@ class Visualizer {
 
     _drawLiquidFallback(
 
+        // eslint-disable-next-line no-unused-vars
         delta = 0.016,
 
+        // eslint-disable-next-line no-unused-vars
         playing = false
 
     ) {

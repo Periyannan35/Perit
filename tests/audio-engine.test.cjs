@@ -74,7 +74,7 @@ test("browser script still registers AudioEngine on window", () => {
 
     assert.equal(typeof window.AudioEngine, "function");
     assert.deepEqual(
-        window.AudioEngine.getDefaultSettings().eq,
+        Array.from(window.AudioEngine.getDefaultSettings().eq),
         [6, 3, 4]
     );
 });
