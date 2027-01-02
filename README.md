@@ -301,6 +301,11 @@ Shortcuts work while the page is focused and you are not typing in a field.
 
 PeRit uses [GSAP](https://gsap.com/) for interface animation and [Three.js](https://threejs.org/) for the Liquid visualizer. Both are loaded from cdnjs; see their upstream projects for license details.
 
+## Credits & Contact
+
+- **Designed by:** Vaelqir ([vaelqir.designs@gmail.com](mailto:vaelqir.designs@gmail.com))
+- **Contact:** [periyannanmarch@gmail.com](mailto:periyannanmarch@gmail.com)
+
 ## License
 
 PeRit is licensed under the [Apache License, Version 2.0](./LICENSE).

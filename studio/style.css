@@ -3992,13 +3992,36 @@ body.light-theme .theme-btn .theme-moon {
 
 .app-footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 10px 20px;
 
     padding: 12px 4px 6px;
 
     color: var(--text-faint);
+}
+
+.footer-credit {
+    flex: 1 0 100%;
+    margin: 2px 0 0;
+
+    font-size: 11px;
+    font-weight: 450;
+    line-height: 1.5;
+    text-align: center;
+
+    color: var(--text-faint);
+}
+
+.footer-credit a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.footer-credit a:hover {
+    color: var(--primary);
+    text-decoration: underline;
 }
 
 .footer-brand {
